@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+
+	/*
+     * Autoriser la lecture et la recherche
+     * dans les fichiers du projet
+     */
+    { "action": "read", "resource": "*", "effect": "allow" }, // autoriser des commandes du types Get-Content .\monfichier.cs
+    { "action": "glob", "resource": "*", "effect": "allow" }, // autoriser des commandes du types Get-ChildItem -Recurse -Filter "*.cs" chercher un fichier par son nom ou son chemin
+    { "action": "grep", "resource": "*", "effect": "allow" }, // grep trouver des occurences : Get-ChildItem -Recurse -Filter "*.cs" | Select-String "IsOver" chercher toutes les occurences de IsOver dans l'arbo.
+
+    { "action": "shell", "resource": "git status", "effect": "allow" },
+    { "action": "shell", "resource": "git diff", "effect": "allow" },
+    { "action": "shell", "resource": "git log", "effect": "allow" }
+  ]
+}

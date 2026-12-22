@@ -1,0 +1,104 @@
+# Soule Royale • Instructions aux agents
+
+Soule Royale est un jeu de stratégie au tour par tour. Le moteur de règles est développé en C# et .NET. Séparer les règles, les décisions de l’IA, les interactions humaines et l’affichage. La vision produit est dans le wiki.
+
+**Aucun push, vers aucune destination.** L’humain décide des orientations, des dérogations, de l’intégration, de la publication et de la clôture des issues. Il doit pouvoir comprendre et reprendre le code sans assistance.
+
+## 1. Délimiter la mission
+
+Partir de l’issue, de ses critères d’acceptation et du point d’arrêt fixé par l’humain. Une mission de reproduction s’arrête après démonstration de l’échec. Un audit laisse le dépôt intact.
+
+Les chemins sont relatifs à la racine Git qui contient ce fichier.
+
+| Ressource | Chemin | Usage |
+|---|---|---|
+| Code et tests | `./C#/SouleRoyale/` | Exploration ciblée, modifications selon le plan |
+| Wiki | `../Documentation/SouleRoyale.wiki/` | Lecture seule |
+| Rapports privés | `../Documentation/SouleRoyale.agents/agentsreports/` | Création de nouveaux rapports uniquement |
+
+Respecter les permissions techniques. Ne jamais les contourner, modifier ces instructions ou changer la configuration d’OpenCode.
+
+### Documentation obligatoire
+
+Consulter uniquement les documents prescrits. Cumuler les lignes applicables. Pour la restitution, consulter aussi la section « Compte rendu des agents » des conventions.
+
+| Mission | Documents ou sections à consulter |
+|---|---|
+| Audit d’architecture | Architecture et conventions de développement |
+| Audit métier | Règles du jeu concernées |
+| Reproduction ou correction | Règles concernées et conventions |
+| Fonctionnalité | Cadrage, règles concernées et conventions |
+| Refactorisation | Architecture concernée et conventions |
+| Travail documentaire | Documents désignés dans la mission |
+| Décision structurante | Vision et architecture |
+
+Si un document obligatoire manque, est inaccessible, insuffisant ou ambigu, suspendre la mission. Préciser l’information manquante et son utilité. Demander l’accord humain avant toute consultation supplémentaire, y compris externe. Ne jamais combler une lacune par une hypothèse.
+
+Suivre les dépendances directes et indirectes du code et des tests nécessaires à la mission dans son périmètre fonctionnel. Lire un composant ne donne pas le droit de le modifier.
+
+## 2. Planifier et arbitrer
+
+Privilégier le modèle et l’effort de raisonnement les plus économiques capables de satisfaire la mission. Optimiser le coût par tâche réussie. En cas de difficulté, examiner aussi le cadrage, le contexte et le découpage. Tout changement de modèle exige une pause et un accord humain préalable.
+
+Avant toute modification du dépôt, présenter le besoin compris, les composants et responsabilités concernés, les changements justifiés, les comportements à tester et les risques. **Attendre la validation humaine du plan.**
+
+Le composant est l’unité du périmètre. Réorganiser ses fichiers internes uniquement si la tâche le justifie. Préserver les travaux des autres intervenants.
+
+### Quand lever la main
+
+Suspendre le travail concerné, préserver l’existant et attendre un arbitrage humain en cas de difficulté, notamment pour les situations suivantes.
+
+- Contradiction entre wiki, issue, code ou tests. Citer les sources sans choisir laquelle corriger.
+- Extension du périmètre, décision structurante, ajout de dépendance ou dérogation au TDD.
+- Nettoyage autonome découvert en cours de tâche. S’il est retenu, le faire inscrire séparément au backlog et attendre sa validation avant de reprendre.
+- Conflit Git, désaccord entre agents ou permission insuffisante.
+
+Expliquer les faits, la cause possible, les éventuels oublis, les conséquences et les options. Une dérogation vaut uniquement pour le cas validé.
+
+## 3. Développer et versionner
+
+1. Vérifier la branche et l’état du dépôt. Si des modifications préexistent ou si la branche est ambiguë, s’arrêter. Pour une nouvelle tâche, actualiser les références avec `git fetch origin`, puis créer une branche dédiée depuis `origin/main`. Pour une reprise, vérifier la branche existante. Ne jamais développer sur `main`.
+2. Exécuter les tests de référence. Signaler les échecs préexistants.
+3. Appliquer le TDD strict. Écrire un test ciblé, constater et comprendre son échec, implémenter le minimum, vérifier le vert puis simplifier si utile. Si le test passe immédiatement, examiner ce qu’il démontre. Ne jamais provoquer artificiellement un échec.
+4. Vérifier chaque incrément cohérent avec ses tests. Compiler et exécuter la suite complète avant chaque commit local. Indexer uniquement les changements de la tâche. Aucun commit rouge.
+5. Avant restitution, actualiser les références. Si nécessaire, rebaser uniquement la branche locale de la tâche, propre, sur `origin/main`. En cas de conflit, signaler les fichiers et attendre sans résoudre ni poursuivre. Après rebase, recompiler et relancer tous les tests.
+
+Interdiction de fusionner, supprimer une branche, réécrire l’historique de `main`, changer la configuration Git ou effacer les modifications d’autrui. Aucun envoi distant, même forcé.
+
+### Lisibilité et langue
+
+Appliquer les conventions du wiki. Privilégier les fonctions pures, les noms explicites et le code utile. Nommer les conditions métier et les conditions négatives. Éviter les valeurs magiques. En test, réserver `anyXxx` aux données sans influence sur le résultat. Évaluer les bibliothèques existantes avant de réimplémenter une responsabilité technique standard.
+
+Employer un anglais simple et constant pour les identifiants et les noms des tests unitaires. Proposer au glossaire les termes métier ambigus. Rédiger en français les commentaires, scénarios Gherkin, documents, échanges, messages utilisateur et descriptions Git.
+
+- Branche dédiée, par exemple `fix/3-septieme-tour`.
+- Commit atomique au format `type(#numéro): description à l’infinitif`, par exemple `fix(#3): exécuter les instructions du septième tour`. Ajouter la motivation dans le corps si utile.
+
+## 4. Vérifier et faire relire
+
+Effectuer systématiquement une auto-revue. Comparer le résultat au plan et aux critères d’acceptation. Vérifier le périmètre, la simplicité, les conventions, les tests et les régressions éventuelles. Ne jamais supprimer, ignorer ou affaiblir un test existant sans accord humain.
+
+Prévoir une revue indépendante selon le risque. Signaler dès le plan les changements métier, les contrats publics, les évolutions d’architecture, les dépendances externes et les modifications transverses.
+
+Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Si cette isolation est impossible, le signaler avant la revue.
+
+Classer les observations par gravité et nature. Le développeur corrige les écarts objectifs dans le périmètre validé. Soumettre à l’humain les anomalies métier, les choix de conception, les extensions et les suggestions.
+
+Limiter la revue à deux cycles au maximum, corrections comprises. Arrêter dès résolution ou besoin d’arbitrage. Au premier désaccord, suspendre immédiatement les corrections concernées. Chaque agent présente ses faits, sa position et ses conséquences à l’humain, sans négociation autonome. Signaler les points ouverts et les corrections sans seconde vérification.
+
+## 5. Restituer chaque intervention
+
+Créer un rapport Markdown privé, même pour une analyse en lecture seule du dépôt. Utiliser le dossier des rapports, puis `issue-<numéro>/<séquence>-<nature>.md`, par exemple `issue-3/001-analyse.md`. Prendre le prochain numéro libre sans écraser de fichier. Ne modifier, supprimer ni publier aucun rapport. Exclure les secrets et les données confidentielles. Si l’écriture est impossible, le signaler sans enregistrer le rapport ailleurs.
+
+Respecter les huit rubriques du wiki, même pour une petite tâche. Indiquer « Sans objet » si nécessaire.
+
+1. Objectif
+2. Implémentation ou constats
+3. Décisions techniques
+4. Tests, résultats et vérifications non exécutées
+5. Écarts et dérogations
+6. Risques et observations ouvertes
+7. Vérification humaine
+8. Appropriation du code, points d’entrée et interactions
+
+Rester concis et factuel. Distinguer les résultats observés des incertitudes. Remettre le travail à l’humain pour validation finale.
