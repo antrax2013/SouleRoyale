@@ -20,17 +20,7 @@ Respecter les permissions techniques. Ne jamais les contourner, modifier ces ins
 
 ### Documentation obligatoire
 
-Consulter uniquement les documents prescrits. Cumuler les lignes applicables. Pour la restitution, consulter aussi la section « Compte rendu des agents » des conventions.
-
-| Mission | Documents ou sections à consulter |
-|---|---|
-| Audit d’architecture | Architecture et conventions de développement |
-| Audit métier | Règles du jeu concernées |
-| Reproduction ou correction | Règles concernées et conventions |
-| Fonctionnalité | Cadrage, règles concernées et conventions |
-| Refactorisation | Architecture concernée et conventions |
-| Travail documentaire | Documents désignés dans la mission |
-| Décision structurante | Vision et architecture |
+Consulter d’abord `../Documentation/SouleRoyale.wiki/Index-agents.md`. Lire les seules références prescrites pour la mission et la restitution.
 
 Si un document obligatoire manque, est inaccessible, insuffisant ou ambigu, suspendre la mission. Préciser l’information manquante et son utilité. Demander l’accord humain avant toute consultation supplémentaire, y compris externe. Ne jamais combler une lacune par une hypothèse.
 
@@ -55,7 +45,13 @@ Suspendre le travail concerné, préserver l’existant et attendre un arbitrage
 
 Expliquer les faits, la cause possible, les éventuels oublis, les conséquences et les options. Une dérogation vaut uniquement pour le cas validé.
 
-## 3. Développer et versionner
+## 3. Choisir le mode d’intervention
+
+### Audit
+
+Aucune opération Git modifiant le dépôt, aucune modification des sources, tests, configurations, données persistantes ou systèmes externes. Compiler et exécuter les tests existants si les effets se limitent aux artefacts techniques temporaires. En cas de doute, demander un arbitrage avant exécution. Le rapport privé et les points de reprise restent obligatoires.
+
+### Développement uniquement
 
 1. Vérifier la branche et l’état du dépôt. Si des modifications préexistent ou si la branche est ambiguë, s’arrêter. Pour une nouvelle tâche, actualiser les références avec `git fetch origin`, puis créer une branche dédiée depuis `origin/main`. Pour une reprise, vérifier la branche existante. Ne jamais développer sur `main`.
 2. Exécuter les tests de référence. Signaler les échecs préexistants.
@@ -80,13 +76,25 @@ Effectuer systématiquement une auto-revue. Comparer le résultat au plan et aux
 
 Prévoir une revue indépendante selon le risque. Signaler dès le plan les changements métier, les contrats publics, les évolutions d’architecture, les dépendances externes et les modifications transverses.
 
-Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Si cette isolation est impossible, le signaler avant la revue.
+Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé avec un profil technique dédié. Bloquer les conversations, les rapports et points de reprise du développeur, les messages de commit et l’historique Git. Fournir un diff sans ces informations. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Suspendre la revue si cette isolation ne peut être garantie. Demander un arbitrage humain.
 
 Classer les observations par gravité et nature. Le développeur corrige les écarts objectifs dans le périmètre validé. Soumettre à l’humain les anomalies métier, les choix de conception, les extensions et les suggestions.
 
 Limiter la revue à deux cycles au maximum, corrections comprises. Arrêter dès résolution ou besoin d’arbitrage. Au premier désaccord, suspendre immédiatement les corrections concernées. Chaque agent présente ses faits, sa position et ses conséquences à l’humain, sans négociation autonome. Signaler les points ouverts et les corrections sans seconde vérification.
 
-## 5. Restituer chaque intervention
+## 5. Interrompre et reprendre
+
+À chaque interruption d’une mission inachevée, créer un nouveau point de reprise privé dans `../Documentation/SouleRoyale.agents/checkpoints/issue-<numéro>/`. Numéroter les fichiers sans écrasement, par exemple `001-developpement.md`. Séparer les accès par rôle. Ne jamais commiter pour sauvegarder un état intermédiaire.
+
+Consigner l’objectif, la Feature associée si connue, les travaux terminés et en cours, les modifications locales, les tests, le motif de suspension, la décision attendue et la prochaine étape. Si l’écriture échoue, prévenir l’humain. Après une coupure brutale, vérifier l’état réel avant toute reprise. Un point de reprise ne vaut pas autorisation de poursuivre.
+
+### Gestionnaire des points de reprise
+
+À la clôture d’une Feature ou sur demande humaine, le gestionnaire dédié recense les points de reprise concernés et justifie chaque proposition de suppression. Conserver les points encore utiles. Attendre la validation explicite de la liste et supprimer uniquement les fichiers approuvés restés inchangés. La clôture d’une tâche seule ne déclenche aucun nettoyage.
+
+Seul ce rôle peut supprimer ces fichiers. Il ne modifie aucun point existant, ne touche ni au code ni à Git et ne supprime jamais les rapports.
+
+## 6. Restituer chaque intervention
 
 Créer un rapport Markdown privé, même pour une analyse en lecture seule du dépôt. Utiliser le dossier des rapports, puis `issue-<numéro>/<séquence>-<nature>.md`, par exemple `issue-3/001-analyse.md`. Prendre le prochain numéro libre sans écraser de fichier. Ne modifier, supprimer ni publier aucun rapport. Exclure les secrets et les données confidentielles. Si l’écriture est impossible, le signaler sans enregistrer le rapport ailleurs.
 
@@ -100,5 +108,7 @@ Respecter les huit rubriques du wiki, même pour une petite tâche. Indiquer « 
 6. Risques et observations ouvertes
 7. Vérification humaine
 8. Appropriation du code, points d’entrée et interactions
+
+Adapter le détail à la taille et au risque. XS et S demandent une synthèse, M un compte rendu standard, L un compte rendu détaillé et XL un détail par incrément. Développer toute décision sensible, même pour une tâche XS. Découper une tâche XXL avant réalisation.
 
 Rester concis et factuel. Distinguer les résultats observés des incertitudes. Remettre le travail à l’humain pour validation finale.
