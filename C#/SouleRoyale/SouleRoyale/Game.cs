@@ -28,16 +28,6 @@ public sealed class Game
     internal bool IsOver => Winner != null || NumberOfTurn == MaxNumberOfTurn;
     private bool IsGoal => Math.Abs(Soule.Position) == _areaGameNumberOfLine;
 
-    internal TeamsKey ActiveTeam
-    {
-        get => (NumberOfTurn % 2 == 0) ? TeamsKey.Team2 : TeamsKey.Team1;
-    }
-
-    internal TeamsKey PassiveTeam
-    {
-        get => (NumberOfTurn % 2 == 0) ? TeamsKey.Team1 : TeamsKey.Team2;
-    }
-
     public Game()
     {
         Teams.Add(TeamsKey.Team1, BuildTeam(TeamsKey.Team1, new MovePlayer(_areaGameNumberOfLine)));
@@ -125,18 +115,19 @@ public sealed class Game
         if (IsOver)
             return;
 
-        NumberOfTurn++;
-        bool team1IsActiveTeam = ActiveTeam == TeamsKey.Team1;
-        string[] activeTeamInstruction = team1IsActiveTeam ? item1.Split(" ") : item2.Split(" ");
-        string[] passiveTeamInstruction = team1IsActiveTeam ? item2.Split(" ") : item1.Split(" ");
-        int playerIndex = 0;
+        int turnToPlay = NumberOfTurn + 1;
+        bool team1HasInitiative = turnToPlay % 2 == 1;
+        var team1 = (Players: Teams[TeamsKey.Team1], Instructions: item1.Split(' '));
+        var team2 = (Players: Teams[TeamsKey.Team2], Instructions: item2.Split(' '));
+        var (active, passive) = team1HasInitiative ? (team1, team2) : (team2, team1);
 
-        while (playerIndex < _numberOfPlayers && !IsOver)
+        for (int playerIndex = 0; playerIndex < _numberOfPlayers && !IsOver; playerIndex++)
         {
-            ApplyInstruction(activeTeamInstruction[playerIndex], GetPlayer(playerIndex, ActiveTeam));
-            ApplyInstruction(passiveTeamInstruction[playerIndex], GetPlayer(playerIndex, PassiveTeam));
-            playerIndex++;
+            ApplyInstruction(active.Instructions[playerIndex], active.Players[playerIndex]);
+            ApplyInstruction(passive.Instructions[playerIndex], passive.Players[playerIndex]);
         }
+
+        NumberOfTurn = turnToPlay;
 
         Debug.WriteLine($"Round: {NumberOfTurn} Soule: {Soule.Position}");
         Debug.WriteLine(JsonConvert.SerializeObject(Teams[TeamsKey.Team1].Select(p => new { p.Number, p.Position, p.LifePoints })));
