@@ -27,7 +27,7 @@ public class GameTests : Feature
         // Given
         _game = new Game();
 
-        Queue<Tuple<string, string>> instructions = new Queue<Tuple<string, string>>(dataTable
+        Queue<Tuple<string, string>> instructions = new(dataTable
             .Rows.Skip(1)
             .Select(r => new Tuple<string, string>(
                 string.Join(" ", r.Cells.ElementAt(0).Value),
@@ -107,9 +107,11 @@ public class GameTests : Feature
     }
 
     private (int Position, int LifePoints)[] GetPlayerStates() =>
-        _game.Teams.Values.SelectMany(team => team)
-            .Select(player => (player.Position, player.LifePoints))
-            .ToArray();
+        [..
+            _game.Teams.Values
+                .SelectMany(team => team)
+                .Select(player => (player.Position, player.LifePoints))
+        ];
 
     [And(@"les 11 rouges sont sur la ligne (-?\d+) et les 11 bleus sur la ligne (-?\d+)")]
     public void AllPlayersAreOnExpectedLines(int redLine, int blueLine)
@@ -157,7 +159,7 @@ public class GameTests : Feature
     [And(@"Teams have 11 players")]
     public void Teams_have_11_players()
     {
-        List<KeyValuePair<TeamsKey, List<Player>>> teamsWith11Playes = _game.Teams.Where(t => t.Value.Count == 11).ToList();
+        List<KeyValuePair<TeamsKey, List<Player>>> teamsWith11Playes = [.. _game.Teams.Where(t => t.Value.Count == 11)];
         Check.That(_game.Teams).CountIs(2);
     }
 
@@ -217,7 +219,7 @@ public class GameTests : Feature
         foreach (TableRow? row in dataTable.Rows.Skip(1))
         {
             // Given
-            Game game = new Game();
+            Game game = new();
             string instructions = string.Join(" ", row.Cells.ElementAt(0).Value);
             string wrongValue = row.Cells.ElementAt(0).Value.Split(" ").First();
 
