@@ -1,9 +1,12 @@
 ﻿using Gherkin.Ast;
 using NFluent;
+using SouleRoyale.Tests.Helpers;
 using Xunit.Gherkin.Quick;
 using Feature = Xunit.Gherkin.Quick.Feature;
 
 namespace SouleRoyale.Tests.TestCases;
+
+
 
 [FeatureFile(@"./Features/Game.feature")]
 public class GameTests : Feature
@@ -12,7 +15,7 @@ public class GameTests : Feature
     private const string LastPlayerAdvances = "0 0 0 0 0 0 0 0 0 0 +";
     private const string AllPlayersAdvance = "+ + + + + + + + + + +";
     private Game _game = new();
-    private (int Position, int LifePoints)[] _playersAtDraw = [];
+    private static readonly GameState _gameState = new();
 
     [When(@"I create a new game")]
     [Given(@"a new game")]
@@ -52,9 +55,9 @@ public class GameTests : Feature
     [Given(@"les deux équipes commencent sur leur ligne ([1-3])")]
     public void BothTeamsStartOnLine(int line)
     {
-        string positions = string.Join(" ", Enumerable.Repeat(line, 11));
-        _game.InitializePositions(positions, TeamsKey.Team1);
-        _game.InitializePositions(positions, TeamsKey.Team2);
+        string instructions = AllPlayersStartAt(line);
+        _game.InitializePositions(instructions, TeamsKey.Team1);
+        _game.InitializePositions(instructions, TeamsKey.Team2);
     }
 
     [And(@"seul le bleu n° 11 avance aux deux premiers tours")]
@@ -81,7 +84,7 @@ public class GameTests : Feature
     public void CaptureDraw()
     {
         CheckDrawAtCenter();
-        _playersAtDraw = GetPlayerStates();
+        _gameState.SaveState(_game);
     }
 
     [When(@"les capitaines demandent à tous les joueurs d'avancer au huitième tour")]
@@ -95,23 +98,11 @@ public class GameTests : Feature
     public void GameIsUnchanged()
     {
         CheckDrawAtCenter();
-        Check.That(GetPlayerStates()).ContainsExactly(_playersAtDraw);
-    }
+        GameState currentState = new();
+        currentState.SaveState(_game);
 
-    private void CheckDrawAtCenter()
-    {
-        Check.That(_game.NumberOfTurn).IsEqualTo(7);
-        Check.That(_game.IsOver).IsTrue();
-        Check.That(_game.Winner).IsNull();
-        Check.That(_game.Soule.Position).IsEqualTo(0);
+        Check.That(currentState.Equals(_gameState)).IsTrue();
     }
-
-    private (int Position, int LifePoints)[] GetPlayerStates() =>
-        [..
-            _game.Teams.Values
-                .SelectMany(team => team)
-                .Select(player => (player.Position, player.LifePoints))
-        ];
 
     [And(@"les 11 rouges sont sur la ligne (-?\d+) et les 11 bleus sur la ligne (-?\d+)")]
     public void AllPlayersAreOnExpectedLines(int redLine, int blueLine)
@@ -271,4 +262,17 @@ public class GameTests : Feature
         Check.That(player.Position).IsEqualTo(position);
     }
     #endregion A game winned by second team at round
+
+    #region Helpers
+    private static string AllPlayersStartAt(int line) => string.Join(" ", Enumerable.Repeat(line, 11));
+
+    private void CheckDrawAtCenter()
+    {
+        Check.That(_game.NumberOfTurn).IsEqualTo(7);
+        Check.That(_game.IsOver).IsTrue();
+        Check.That(_game.Winner).IsNull();
+        Check.That(_game.Soule.Position).IsEqualTo(0);
+    }
+
+    #endregion Helpers
 }
