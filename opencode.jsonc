@@ -11,70 +11,89 @@
       , "permissions": [
           { "action": "*", "effect": "deny", "resource": "*" }
         , { "action": "question", "effect": "allow", "resource": "*" }
-        , { "action": "read", "effect": "deny", "resource": "*.env" }
-        , { "action": "read", "effect": "deny", "resource": "*.env.*" }
-		
         , { "action": "read", "effect": "allow", "resource": "AGENTS.md" }
         , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/Index-agents.md" }
         , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.cs" }
-        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.csproj" }
         , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\Index-agents.md" }
         , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.cs" }
-        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.csproj" }
         , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.feature" }
         , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.feature" }
         , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*.md" }
         , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*.md" }
         , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
         , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*/" }
+		, { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/SouleRoyale/" }
+		, { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/SouleRoyale.Tests/" }
+		, { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\SouleRoyale\\" }
+		, { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\SouleRoyale.Tests\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*.md" }
         , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.cs" }
-        
-		, { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
-        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
-        
-		, { "action": "edit", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
-        , { "action": "edit", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
-        
-		, { "action": "shell", "effect": "allow", "resource": "git status" }
-        , { "action": "shell", "effect": "allow", "resource": "git diff" }
-        , { "action": "shell", "effect": "allow", "resource": "git log" }
-        
-		, { "action": "shell", "effect": "allow", "resource": "dotnet build" }
-        , { "action": "shell", "effect": "allow", "resource": "dotnet test" }
-      ]
-    }
-    , "developpeur": {
-        "description": "Développement de Soule Royale sous supervision humaine. TDD, modifications C# et Gherkin, commits locaux."
-      , "mode": "primary"
-      , "permissions": [
-          { "action": "*", "effect": "deny", "resource": "*" }
-        , { "action": "question", "effect": "allow", "resource": "*" }
-        , { "action": "read", "effect": "deny", "resource": "*.env" }
-        , { "action": "read", "effect": "deny", "resource": "*.env.*" }
-        , { "action": "read", "effect": "allow", "resource": "AGENTS.md" }
-        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/Index-agents.md" }
-		, { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/" }
-        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.cs" }
-        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.csproj" }
-        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\Index-agents.md" }
-        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.cs" }
-        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.csproj" }
-        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.feature" }
-        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.feature" }
-		, { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**" }
-        , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.cs" }
-        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*.md" }
-        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*.md" }
-        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
-        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
-
-		
+        , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.feature" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/*" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "glob", "effect": "allow", "resource": "C#\\SouleRoyale\\**\\*.cs" }
+        , { "action": "glob", "effect": "allow", "resource": "C#\\SouleRoyale\\**\\*.feature" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
         , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*" }
         , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*" }
         , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki" }
@@ -83,13 +102,147 @@
         , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*" }
         , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
         , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
-		
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
         , { "action": "edit", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
         , { "action": "edit", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
-        
-		, { "action": "shell", "effect": "allow", "resource": "git status" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*.md" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*.md" }
+        , { "action": "shell", "effect": "allow", "resource": "git status" }
         , { "action": "shell", "effect": "allow", "resource": "git diff" }
         , { "action": "shell", "effect": "allow", "resource": "git log" }
+        , { "action": "shell", "effect": "allow", "resource": "dotnet build" }
+        , { "action": "shell", "effect": "allow", "resource": "dotnet test" }
+        , { "action": "shell", "effect": "allow", "resource": "Invoke-RestMethod -Uri \"https://api.github.com/repos/antrax2013/SouleRoyale/issues/*\"" }
+        , { "action": "shell", "effect": "allow", "resource": "Select-Object number, title, body" }
+        , { "action": "shell", "effect": "allow", "resource": "ConvertTo-Json" }
+        , { "action": "read", "effect": "deny", "resource": "*.env" }
+        , { "action": "read", "effect": "deny", "resource": "*.env.*" }
+      ]
+    }
+    , "developpeur": {
+        "description": "Développement de Soule Royale sous supervision humaine. TDD, modifications C# et Gherkin, commits locaux."
+      , "mode": "primary"
+      , "permissions": [
+          { "action": "*", "effect": "deny", "resource": "*" }
+        , { "action": "question", "effect": "allow", "resource": "*" }
+        , { "action": "read", "effect": "allow", "resource": "AGENTS.md" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/Index-agents.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.cs" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.csproj" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\Index-agents.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.cs" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.csproj" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*.feature" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*.feature" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*.md" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*.md" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/" }
+        , { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/*/" }
+		, { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/SouleRoyale/" }
+		, { "action": "read", "effect": "allow", "resource": "C#/SouleRoyale/SouleRoyale.Tests/" }
+		, { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\SouleRoyale\\" }
+		, { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\SouleRoyale.Tests\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/issue-*/" }
+        , { "action": "read", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*.md" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\" }
+        , { "action": "read", "effect": "allow", "resource": "C#\\SouleRoyale\\*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*" }
+        , { "action": "read", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\issue-*\\" }
+        , { "action": "read", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*.md" }
+        , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.cs" }
+        , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.csproj" }
+        , { "action": "glob", "effect": "allow", "resource": "C#/SouleRoyale/**/*.feature" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/agentsreports/*" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/" }
+        , { "action": "glob", "effect": "allow", "resource": "../Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "glob", "effect": "allow", "resource": "C#\\SouleRoyale\\**\\*.cs" }
+        , { "action": "glob", "effect": "allow", "resource": "C#\\SouleRoyale\\**\\*.csproj" }
+        , { "action": "glob", "effect": "allow", "resource": "C#\\SouleRoyale\\**\\*.feature" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "glob", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\" }
+        , { "action": "glob", "effect": "allow", "resource": "..\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki/*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki\\*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.wiki" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.wiki" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints" }
+        , { "action": "external_directory", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/agentsreports/*.md" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\agentsreports\\*.md" }
+        , { "action": "edit", "effect": "allow", "resource": "C#/SouleRoyale/*.cs" }
+        , { "action": "edit", "effect": "allow", "resource": "C#/SouleRoyale/*.feature" }
+        , { "action": "edit", "effect": "allow", "resource": "C#\\SouleRoyale\\*.cs" }
+        , { "action": "edit", "effect": "allow", "resource": "C#\\SouleRoyale\\*.feature" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:/workspace/c#/soule-royale/Documentation/SouleRoyale.agents/checkpoints/*.md" }
+        , { "action": "edit", "effect": "allow", "resource": "Z:\\workspace\\c#\\soule-royale\\Documentation\\SouleRoyale.agents\\checkpoints\\*.md" }
+        , { "action": "shell", "effect": "allow", "resource": "git status" }
+        , { "action": "shell", "effect": "allow", "resource": "git diff" }
+        , { "action": "shell", "effect": "allow", "resource": "git log" }
+        , { "action": "shell", "effect": "allow", "resource": "dotnet build" }
+        , { "action": "shell", "effect": "allow", "resource": "dotnet test" }
+        , { "action": "shell", "effect": "allow", "resource": "Invoke-RestMethod -Uri \"https://api.github.com/repos/antrax2013/SouleRoyale/issues/*\"" }
+        , { "action": "shell", "effect": "allow", "resource": "Select-Object number, title, body" }
+        , { "action": "shell", "effect": "allow", "resource": "ConvertTo-Json" }
         , { "action": "shell", "effect": "allow", "resource": "git switch -c fix/*" }
         , { "action": "shell", "effect": "allow", "resource": "git switch -c feat/*" }
         , { "action": "shell", "effect": "allow", "resource": "git switch -c refactor/*" }
@@ -98,14 +251,8 @@
         , { "action": "shell", "effect": "allow", "resource": "git commit -m *" }
         , { "action": "shell", "effect": "allow", "resource": "git fetch origin" }
         , { "action": "shell", "effect": "allow", "resource": "git rebase origin/main" }
-		
-		, { "action": "shell", "effect": "allow", "resource": "dotnet build" }
-        , { "action": "shell", "effect": "allow", "resource": "dotnet test" }
-        		
-		, { "action": "edit", "effect": "allow", "resource": "C#/SouleRoyale/*.cs" }
-        , { "action": "edit", "effect": "allow", "resource": "C#/SouleRoyale/*.feature" }
-        , { "action": "edit", "effect": "allow", "resource": "C#\\SouleRoyale\\*.cs" }
-        , { "action": "edit", "effect": "allow", "resource": "C#\\SouleRoyale\\*.feature" }
+        , { "action": "read", "effect": "deny", "resource": "*.env" }
+        , { "action": "read", "effect": "deny", "resource": "*.env.*" }
       ]
     }
   }
