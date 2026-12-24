@@ -6,8 +6,6 @@ using Feature = Xunit.Gherkin.Quick.Feature;
 
 namespace SouleRoyale.Tests.TestCases;
 
-
-
 [FeatureFile(@"./Features/Game.feature")]
 public class GameTests : Feature
 {
@@ -107,9 +105,9 @@ public class GameTests : Feature
     [And(@"les 11 rouges sont sur la ligne (-?\d+) et les 11 bleus sur la ligne (-?\d+)")]
     public void AllPlayersAreOnExpectedLines(int redLine, int blueLine)
     {
-        Check.That(_game.Teams[TeamsKey.Team1].Select(player => player.Position))
+        Check.That(_game.Teams[TeamsKey.Team1].Players.Select(player => player.Position))
             .ContainsExactly(Enumerable.Repeat(redLine, 11));
-        Check.That(_game.Teams[TeamsKey.Team2].Select(player => player.Position))
+        Check.That(_game.Teams[TeamsKey.Team2].Players.Select(player => player.Position))
             .ContainsExactly(Enumerable.Repeat(blueLine, 11));
     }
 
@@ -150,8 +148,9 @@ public class GameTests : Feature
     [And(@"Teams have 11 players")]
     public void Teams_have_11_players()
     {
-        List<KeyValuePair<TeamsKey, List<Player>>> teamsWith11Playes = [.. _game.Teams.Where(t => t.Value.Count == 11)];
-        Check.That(_game.Teams).CountIs(2);
+        var teamsWith11Players =
+            _game.Teams.Where(t => t.Value.Players.Count == 11);
+        Check.That(teamsWith11Players).CountIs(2);
     }
 
     [And(@"The turn number is 0")]
@@ -194,7 +193,7 @@ public class GameTests : Feature
     public void Players_are()
     {
         int[] expectedPosition = [-2, -1, -1, -1, -1, -2, -1, -1, -1, -1, -3];
-        List<Player> firstTeamsPlayer = _game.Teams[TeamsKey.Team1];
+        List<Player> firstTeamsPlayer = _game.Teams[TeamsKey.Team1].Players;
 
         for (int i = 0; i < 11; i++)
         {
@@ -234,7 +233,7 @@ public class GameTests : Feature
     [And(@"The number ([1-9]|10|11) of first team is ko")]
     public void The_player_of_first_Team_is_ko(int playerNumber)
     {
-        Player player = _game.Teams[TeamsKey.Team1].ElementAt(playerNumber - 1);
+        Player player = GetPlayer(_game, TeamsKey.Team1, playerNumber);
         Check.That(player.IsKo).IsTrue();
     }
     #endregion A game winned by first team at thrid turn
@@ -250,7 +249,7 @@ public class GameTests : Feature
     [And(@"The number ([1-9]|10|11) of second team is ko")]
     public void The_player_of_the_second_is_ko(int playerNumber)
     {
-        Player player = _game.Teams[TeamsKey.Team2].ElementAt(playerNumber - 1);
+        Player player = GetPlayer(_game, TeamsKey.Team2, playerNumber);
         Check.That(player.IsKo).IsTrue();
     }
 
@@ -258,13 +257,16 @@ public class GameTests : Feature
     public void PlayerIsOnLine(int playerNumber, string team, int position)
     {
         TeamsKey teamKey = team == "first" ? TeamsKey.Team1 : TeamsKey.Team2;
-        Player player = _game.Teams[teamKey][playerNumber - 1];
+        Player player = GetPlayer(_game, teamKey, playerNumber);
         Check.That(player.Position).IsEqualTo(position);
     }
     #endregion A game winned by second team at round
 
     #region Helpers
     private static string AllPlayersStartAt(int line) => string.Join(" ", Enumerable.Repeat(line, 11));
+
+    private static Player GetPlayer(Game game, TeamsKey teamsKey, int playerNumber)
+        => game.Teams[teamsKey].Players[playerNumber - 1];
 
     private void CheckDrawAtCenter()
     {

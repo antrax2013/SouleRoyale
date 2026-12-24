@@ -14,9 +14,9 @@ internal sealed class GameState()
         _playerStates = GetPlayerStates(game);
     }
 
-    private PlayerState[] GetPlayerStates(Game game) => [..
+    private static PlayerState[] GetPlayerStates(Game game) => [..
             game.Teams.Values
-                .SelectMany(team => team)
+                .SelectMany(team => team.Players)
                 .Select(player => new PlayerState(player.Position, player.LifePoints))
     ];
 
