@@ -13,6 +13,10 @@ public enum TeamsKey
 
 public sealed class Game
 {
+    internal sealed record Team(List<Player> Players);
+    internal sealed record Sequence(Team Team, string[] Actions);
+    internal sealed record Instruction(Player Player, string Action);
+
     public readonly int MaxNumberOfTurn = 7;
     private readonly int _areaGameNumberOfLine = 3;
     private readonly int _numberOfPlayers = 11;
@@ -20,23 +24,13 @@ public sealed class Game
 
     public int NumberOfTurn { get; private set; } = 0;
 
-    internal Dictionary<TeamsKey, List<Player>> Teams { get; private set; } = [];
+    internal Dictionary<TeamsKey, Team> Teams { get; private set; } = [];
     internal Soule Soule;
 
     internal TeamsKey? Winner { get; private set; } = null;
 
     internal bool IsOver => Winner != null || NumberOfTurn == MaxNumberOfTurn;
     private bool IsGoal => Math.Abs(Soule.Position) == _areaGameNumberOfLine;
-
-    internal TeamsKey ActiveTeam
-    {
-        get => (NumberOfTurn % 2 == 0) ? TeamsKey.Team2 : TeamsKey.Team1;
-    }
-
-    internal TeamsKey PassiveTeam
-    {
-        get => (NumberOfTurn % 2 == 0) ? TeamsKey.Team1 : TeamsKey.Team2;
-    }
 
     public Game()
     {
@@ -45,19 +39,19 @@ public sealed class Game
         Soule = new Soule();
     }
 
-    private List<Player> BuildTeam(TeamsKey teamsKey, IMovePlayer move)
+    private Team BuildTeam(TeamsKey teamsKey, IMovePlayer move)
     {
         List<Player> Players = new(_numberOfPlayers);
         for (int i = 0; i < _numberOfPlayers; i++)
             Players.Add(new Player(move, _numberOfLifePointsByPlayer, i + 1, teamsKey));
 
-        return Players;
+        return new(Players);
     }
 
     public void InitializePositions(string instructions, TeamsKey teamKey)
     {
         int[] positions = instructions.Split(' ').Select(i => Convert.ToInt32(i)).ToArray();
-        List<Player> players = Teams[teamKey];
+        var players = Teams[teamKey].Players;
 
         for (int i = 0; i < positions.Length; i++)
         {
@@ -75,29 +69,52 @@ public sealed class Game
 
     private Player GetPlayer(int playerIndex, TeamsKey targetedTeam)
     {
-        return Teams[targetedTeam][playerIndex];
+        return Teams[targetedTeam].Players[playerIndex];
     }
 
-    private void ApplyInstruction(string instruction, Player player)
+    private void HandleMoveForward(Player player)
     {
+        MoveFoward(player);
+        if (IsGoal)
+            Winner = player.Team;
+    }
+
+    private static void HandleMoveBack(Player player)
+    {
+        player.MoveBack();
+    }
+
+    private void HandleHit(Instruction instruction)
+    {
+        Player player = instruction.Player;
+        string action = instruction.Action;
+
+        int targetedPlayerIndex = Convert.ToInt32(action) - 1;
+        TeamsKey targetedTeam = player.Team == TeamsKey.Team1 ? TeamsKey.Team2 : TeamsKey.Team1;
+        Hit(player, GetPlayer(targetedPlayerIndex, targetedTeam));
+    }
+
+    private void ApplyInstruction(Instruction instruction)
+    {
+        Player player = instruction.Player;
+        string action = instruction.Action;
+
         if (player.IsKo || IsOver)
             return;
 
-        switch (instruction)
+        switch (action.ToLower())
         {
             case "+":
-                MoveFoward(player);
-                if (IsGoal)
-                    Winner = player.Team;
+                HandleMoveForward(player);
                 break;
-            case "-": player.MoveBack(); break;
+            case "-":
+                HandleMoveBack(player);
+                break;
             case "0":
             case "x":
-            case "X": break;
+                break;
             default:
-                int targetedPlayerIndex = Convert.ToInt32(instruction) - 1;
-                TeamsKey targetedTeam = player.Team == TeamsKey.Team1 ? TeamsKey.Team2 : TeamsKey.Team1;
-                Hit(player, GetPlayer(targetedPlayerIndex, targetedTeam));
+                HandleHit(instruction);
                 break;
         }
     }
@@ -125,27 +142,36 @@ public sealed class Game
         if (IsOver)
             return;
 
-        NumberOfTurn++;
-        bool team1IsActiveTeam = ActiveTeam == TeamsKey.Team1;
-        string[] activeTeamInstruction = team1IsActiveTeam ? item1.Split(" ") : item2.Split(" ");
-        string[] passiveTeamInstruction = team1IsActiveTeam ? item2.Split(" ") : item1.Split(" ");
-        int playerIndex = 0;
+        int turnToPlay = NumberOfTurn + 1;
+        Sequence seqTeam1 = new(Teams[TeamsKey.Team1], item1.Split(' '));
+        Sequence seqTeam2 = new(Teams[TeamsKey.Team2], item2.Split(' '));
+        var (active, passive) = GetTeams(turnToPlay, seqTeam1, seqTeam2);
 
-        while (playerIndex < _numberOfPlayers && !IsOver)
+        for (int playerIndex = 0; playerIndex < _numberOfPlayers && !IsOver; playerIndex++)
         {
-            ApplyInstruction(activeTeamInstruction[playerIndex], GetPlayer(playerIndex, ActiveTeam));
-            ApplyInstruction(passiveTeamInstruction[playerIndex], GetPlayer(playerIndex, PassiveTeam));
-            playerIndex++;
+            Instruction i = new(active.Team.Players[playerIndex], active.Actions[playerIndex]);
+            ApplyInstruction(i);
+            i = new(passive.Team.Players[playerIndex], passive.Actions[playerIndex]);
+            ApplyInstruction(i);
         }
 
+        NumberOfTurn = turnToPlay;
+
         Debug.WriteLine($"Round: {NumberOfTurn} Soule: {Soule.Position}");
-        Debug.WriteLine(JsonConvert.SerializeObject(Teams[TeamsKey.Team1].Select(p => new { p.Number, p.Position, p.LifePoints })));
-        Debug.WriteLine(JsonConvert.SerializeObject(Teams[TeamsKey.Team2].Select(p => new { p.Number, p.Position, p.LifePoints })));
+        Debug.WriteLine(JsonConvert.SerializeObject(Teams[TeamsKey.Team1].Players.Select(p => new { p.Number, p.Position, p.LifePoints })));
+        Debug.WriteLine(JsonConvert.SerializeObject(Teams[TeamsKey.Team2].Players.Select(p => new { p.Number, p.Position, p.LifePoints })));
 
         if (Winner != null)
             Debug.WriteLine($"The winner is: {Winner} !!!");
 
         else if (IsOver)
             Debug.WriteLine($"Equality, the game is over.");
+
+        static (Sequence active, Sequence passive) GetTeams(int currentTurnNumber, Sequence team1, Sequence team2)
+        {
+            bool team1HasInitiative = currentTurnNumber % 2 == 1;
+
+            return team1HasInitiative ? (team1, team2) : (team2, team1);
+        }
     }
 }
