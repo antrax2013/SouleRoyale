@@ -1,126 +1,139 @@
-# Kata : La Soule Royale
-La Soule Royale est un jeu où s'affronte deux équipes de 11 joueurs. La première équipe à mettre la soule dans la zone d'embut adverse remporte la partie.
+# Soule Royale • Instructions aux agents
 
-## Objectif
-L'objectif de ce kata est de coder l'arbitre. C'est à dire le moteur gérant l'évolution de la partie. Il conviendra donc de : 
-- lire les instructions fournies par les capitaines des deux équipes à cahque tour
-- résoudre les inscrutctions
-- afficher si la partie est terminée ou non et qui est le vainqueur
+Soule Royale est un jeu de stratégie au tour par tour. Le moteur de règles est développé en C# et .NET. Séparer les règles, les décisions de l’IA, les interactions humaines et l’affichage. La vision produit est dans le wiki.
 
-Dans l'idéale, il serait bien à la fin de chaque tour d'afficher la position de la soule, des joueurs ainsi que le nombre de points de vie restant mais cela n'est pas de la responsabilité du moteur.
+**Aucun push, vers aucune destination.** L’humain décide des orientations, des dérogations, de l’intégration, de la publication et de la clôture des issues. Il doit pouvoir comprendre et reprendre le code sans assistance.
 
-# Déroulement d'un match
-Le terrain est composé de 7 lignes. Les 2 extrémités sont les zones d'embuts. Chaque joueur a 4 points de vie.
-Lors de la phase initiale, la soule est au centre du terrain. Les capitaines donnent à l'arbitre la position de leurs joueurs sur le terrain.
-Chaque case est représentée par un nombre allant de 1, la ligne la plus proche de la zone centrale, à 3 la zone d'embut de l'équipe; 0 pour la ligne centrale. 
+## 1. Délimiter la mission
 
-0. Phase initiales placement des joueurs sur le terrain
-1. Instructions des capitaines
-2. Résolution des inscrutctions en commençant par le joueur n°1 de l'équipe active, puis le n°1 de l'équipe passive, puis le n°2 de l'équipe active et ainsi de suite...
-   __Dès que la soule se trouve en zone d'embut d'une équipe, la partie s'arrète et l'autre équipe est déclarée vainqueur__
-3. Fin de la phase de résolution, l'autre équipe devient l'équipe active et on recommence le cycle au point 1
+Partir de l’issue, de ses critères d’acceptation et du point d’arrêt fixé par l’humain. Une mission de reproduction s’arrête après démonstration de l’échec. Un audit laisse le dépôt intact.
 
-## Phase Initiale
-Les joueurs peuvent être placés, en phase initiale, sur les lignes de 1 à 3.
-_Instructions :_
-- $\color{red}{Equipe\ 1: 2\ 1\ 1\ 1\ 1\ 2\ 1\ 1\ 1\ 1\ 2\}$
-- $\color{blue}{Equipe\ 2: 1\ 1\ 1\ 1\ 2\ 1\ 1\ 2\ 2\ 2\ 1\}$
+Les chemins sont relatifs à la racine Git qui contient ce fichier.
 
-  ![image](https://github.com/user-attachments/assets/34ebde7f-8448-4d06-87f2-03ff7d1c2f91)
+| Ressource | Chemin | Usage |
+|---|---|---|
+| Code et tests | `./C#/SouleRoyale/` | Exploration ciblée, modifications selon le plan |
+| Wiki | `../Documentation/SouleRoyale.wiki/` | Lecture seule |
+| Contrats des agents | `../Documentation/SouleRoyale.agents/agents/` | Lecture du contrat du rôle uniquement |
+| Spécifications des livrables | `../Documentation/SouleRoyale.agents/specifications/` | Lecture des spécifications applicables uniquement |
+| Rapports privés | `../Documentation/SouleRoyale.agents/agentsreports/` | Création de nouveaux rapports uniquement |
 
-## Les instructions
-Ensuite, une fois les joueurs sur le terrain, les 2 capitianes fournissent à l'arbitre leurs instructions.
-Les instruction possibles sont :
-- ne rien faire : `0`
-- avancer d'une ligne : `+`
-  
-  _Lorsqu'un joueur se déplace, si la soule se trouve sur la ligne suivante, le joueur, obligatoirement, la pousse et donc celle-ci avance également d'une ligne._
-  
-  ![Alt Text](http://soule.royale.free.fr/Images/regles/Pousse_soule.gif)
-- reculer d'une ligne : `-`
-  _Reculer ne fait pas bouger la soule_
-- frapper le joueur n° A où A est le numéro du joueur qui est ciblé : `A`
-  _Lors de la résolution de l'action du joueur en courant, il ne parviendra à frapper son adversaire uniquement si celui-ci se trouve sur la même ligne que lui au moment où l'arbitre résout son action. Si tel est le cas, le joueur subissant le coup perd 1 point de vie. Un joueur sans point de vie est Ko._
-- `X` : un joueur Ko
+Respecter les permissions techniques. Ne jamais les contourner, modifier ces instructions ou changer la configuration d’OpenCode.
 
-## Tour 1
-_Instructions :_
-- $\color{red}{Equipe\ 1: 0\ -\ 0\ 0\ 0\ +\ +\ +\ +\ +\ -\}$ _équipe active_
-- $\color{blue}{Equipe\ 2: +\ +\ +\ +\ 0\ +\ +\ 0\ +\ +\ +\}$
+### Documentation obligatoire
 
-Pour résoudre les insctuctions, l'arbitre commence donc par l'action du joueur $\color{red}{n°1}$ de l'équipe active. Son capitaine a choisi qu'il ne fasse rien.
-Ensuite l'arbitre applique l'action du joueur $\color{blue}{n°1}$ de l'équipe passive. C'est un `+`. Il avance d'une ligne et se retrouve donc en ligne centrale. La $\color{orange}{soule}$ se trouve sur cette ligne. Elle avance donc également d'une ligne.
+Consulter d’abord `../Documentation/SouleRoyale.wiki/Index-agents.md`. Lire les seules références prescrites pour la mission et la restitution.
 
-_Ci-dessous l'exemple animé de la résolution à partir des instructions de l'exemple précédent._
+Consulter également le contrat du rôle chargé de la mission :
 
-  ![Alt Text](http://soule.royale.free.fr/Images/regles/Phase1.gif)
+| Rôle | Contrat (dans le dossier `agents/`) |
+|---|---|
+| Auditeur | `auditeur.md` |
+| Développeur | `developpeur.md` |
+| Reviewer | `reviewer.md` |
 
+Appliquer les instructions communes, le contrat du rôle et les spécifications de livrables applicables. Ces documents ne confèrent aucune permission technique supplémentaire. En cas de contradiction, suspendre la mission et demander un arbitrage humain.
 
-Le tour est terminé. L' $\color{blue}{équipe\ 2}$ devient l'équipe active.
+Si un document obligatoire manque, est inaccessible, insuffisant ou ambigu, suspendre la mission. Préciser l’information manquante et son utilité. Demander l’accord humain avant toute consultation supplémentaire, y compris externe. Ne jamais combler une lacune par une hypothèse.
 
-## Tour 2
-_Instructions :_
-- $\color{red}{Equipe\ 1: 0\ +\ 1\ +\ 1\ +\ +\ 11\ 11\ +\ +\}$
-- $\color{blue}{Equipe\ 2: +\ 7\ 7\ +\ +\ 7\ 7\ +\ +\ +\ 8\}$ _équipe active_
+Suivre les dépendances directes et indirectes du code et des tests nécessaires à la mission dans son périmètre fonctionnel. Lire un composant ne donne pas le droit de le modifier.
 
-![Alt Text](http://soule.royale.free.fr/Images/regles/Phase2.gif)
-> _Légende :_
-> - Chaque point noir, représente une blessure, à 4 c'est le KO
+## 2. Planifier et arbitrer
 
-## Tour 3
-- $\color{red}{Equipe 1 : +\ +\ 1\ +\ 1\ 11\ X\ 11\ 11\ +\ 0\}$ _équipe active_
-- $\color{blue}{Equipe 2 : -\ 9\ 9\ -\ -\ 9\ 9\ 8\ 8\ 8\ 8\}$
+Privilégier le modèle et l’effort de raisonnement les plus économiques capables de satisfaire la mission. Optimiser le coût par tâche réussie. En cas de difficulté, examiner aussi le cadrage, le contexte et le découpage. Tout changement de modèle exige une pause et un accord humain préalable.
 
-![Alt Text](http://soule.royale.free.fr/Images/regles/Phase3.gif)
+Avant toute modification du dépôt, présenter le besoin compris, les composants et responsabilités concernés, les changements justifiés, les comportements à tester et les risques. **Attendre la validation humaine du plan.**
 
-__La victoire revient à l'équipe rouge.__
+Le composant est l’unité du périmètre. Réorganiser ses fichiers internes uniquement si la tâche le justifie. Préserver les travaux des autres intervenants.
 
+### Quand lever la main
 
-# Le Kata
-L'idée est d'avoir un moteur opérationnel et non un moteur robuste et optimal.
+Suspendre le travail concerné, préserver l’existant et attendre un arbitrage humain en cas de difficulté, notamment pour les situations suivantes.
 
-Pour simplifier le kata, je vous invite à :
-- ne pas faire de rendu. En effet, celui-ci n'est pas de la responsabilité du moteur.
-- ne pas vérifier les instructions : leur validité, leur quantité à chaque tour etc.
- 
-Pour les tests vous pouvez utiliser les instructions des matchs ci-dessous.
+- Contradiction entre wiki, issue, code ou tests. Citer les sources sans choisir laquelle corriger.
+- Extension du périmètre, décision structurante, ajout de dépendance ou dérogation au TDD.
+- Nettoyage autonome découvert en cours de tâche. S’il est retenu, le faire inscrire séparément au backlog et attendre sa validation avant de reprendre.
+- Conflit Git, désaccord entre agents ou permission insuffisante.
 
-> Conseil
-> Pour simplifier le debug, je vous invite à nommer vos équipes et numéroter vos joueurs.
+Expliquer les faits, la cause possible, les éventuels oublis, les conséquences et les options. Appliquer la spécification `demande-arbitrage.md` dans le dossier `specifications/`. Une dérogation vaut uniquement pour le cas validé.
 
-## Match n°1 : Vainqueur Equipe n°1 au tour 3
-| Equipe 1                 | Equipe 2              |
-| --- | --- |
-| 2 1 1 1 1 2 1 1 1 1 2    | 1 1 1 1 2 1 1 2 2 2 1 |
-| 0 - 0 0 0 + + + + + -    | + + + + 0 + + 0 + + + |
-| 0 + 1 + 1 + + 11 11 + +  | + 7 7 + + 7 7 + + + 8 |
-| + + 1 + 1 11 X 11 11 + 0 | - 9 9 - - 9 9 8 8 8 8 |
+### Caractère bloquant et reprise après arbitrage
 
+Identifier et justifier le caractère bloquant ou non bloquant de chaque arbitrage.
 
-## Match n°2 : Vainqueur Equipe n°2 au tour 3
-| Equipe 1                  | Equipe 2              |
-| --- | --- |
-| 1 1 1 2 2 1 1 2 1 2 1     | 2 1 1 1 3 2 1 1 2 2 2 |
-| + + + 0 + + + 0 0 + +     | 0 0 0 + 0 0 0 + 0 + + |
-| 4 4 4 + + + 8 + + 4 7     | 0 0 + + + + + + + 6 + |
-| 7 7 7 8 11 - 11 8 11 8 11 | + + + X + + + + + + + |
+- **Arbitrage bloquant** : suspendre les travaux dépendant de la décision et attendre l’arbitrage humain.
+- **Arbitrage non bloquant** : poursuivre uniquement les travaux indépendants de la décision, lorsque le cadre de la mission l’autorise.
 
+Ne jamais engager de travaux qui présupposent le résultat de l’arbitrage. Les obligations de suspension de la mission entière, les points d’arrêt et les limites propres à chaque rôle restent applicables.
 
-## Match n°3 : Match fini au tour 7 sans vainqueur
-| Equipe 1                 | Equipe 2                     |
-| --- | --- |
-| 1 1 1 2 2 2 2 3 3 3 3    | 1 1 1 2 2 1 1 1 2 2 2        |
-| + + + + + 0 0 + + 0 +    | + + 0 - 0 + + 0 0 0 0        |
-| + 2 1 + + + + 0 - 0 +    | 3 3 1 + - 4 4 1 + 0 -        |
-| - 6 6 6 6 1 1 0 0 0 0    | + + + - + + 4 1 + 0 +        |
-| 9 9 9 9 - 1 7 1 0 + -    | 7 7 4 + + X 3 + + + +        |
-| 8 8 8 X 9 9 9 - + + +    | X 7 3 + + X - + + + +        |
-| 10 10 X X 8 2 7 + + + 10 | X 7 + + 0 X + + X + 0        |
-| + 4 X X + + X + + + +    | X 11 11 10 10 X 10 X X 11 11 |
+Après réception de la décision humaine, appliquer celle-ci dans les limites des responsabilités, de la mission et des permissions de l’agent.
 
+## 3. Choisir le mode d’intervention
 
-# Auteur
-[![build](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/cyril-cophignon-b58b5a5b/)
+### Audit
 
+Aucune opération Git modifiant le dépôt, aucune modification des sources, tests, configurations, données persistantes ou systèmes externes. Compiler et exécuter les tests existants si les effets se limitent aux artefacts techniques temporaires. En cas de doute, demander un arbitrage avant exécution. Le rapport privé et les points de reprise restent obligatoires.
 
+### Développement uniquement
 
+1. Vérifier la branche et l’état du dépôt. Si des modifications préexistent ou si la branche est ambiguë, s’arrêter. Pour une nouvelle tâche, actualiser les références avec `git fetch origin`, puis créer une branche dédiée depuis `origin/main`. Pour une reprise, vérifier la branche existante. Ne jamais développer sur `main`.
+2. Exécuter les tests de référence. Signaler les échecs préexistants.
+3. Appliquer le TDD strict. Écrire un test ciblé, constater et comprendre son échec, implémenter le minimum, vérifier le vert puis simplifier si utile. Si le test passe immédiatement, examiner ce qu’il démontre. Ne jamais provoquer artificiellement un échec.
+4. Vérifier chaque incrément cohérent avec ses tests. Compiler et exécuter la suite complète avant chaque commit local. Indexer uniquement les changements de la tâche. Aucun commit rouge.
+5. Avant restitution, actualiser les références. Si nécessaire, rebaser uniquement la branche locale de la tâche, propre, sur `origin/main`. En cas de conflit, signaler les fichiers et attendre sans résoudre ni poursuivre. Après rebase, recompiler et relancer tous les tests.
+
+Interdiction de fusionner, supprimer une branche, réécrire l’historique de `main`, changer la configuration Git ou effacer les modifications d’autrui. Aucun envoi distant, même forcé.
+
+### Lisibilité et langue
+
+Appliquer les conventions du wiki. Privilégier les fonctions pures, les noms explicites et le code utile. Nommer les conditions métier et les conditions négatives. Éviter les valeurs magiques. En test, réserver `anyXxx` aux données sans influence sur le résultat. Évaluer les bibliothèques existantes avant de réimplémenter une responsabilité technique standard.
+
+Employer un anglais simple et constant pour les identifiants et les noms des tests unitaires. Proposer au glossaire les termes métier ambigus. Rédiger en français les commentaires, scénarios Gherkin, documents, échanges, messages utilisateur et descriptions Git.
+
+- Branche dédiée, par exemple `fix/3-septieme-tour`.
+- Commit atomique au format `type(#numéro): description à l’infinitif`, par exemple `fix(#3): exécuter les instructions du septième tour`. Ajouter la motivation dans le corps si utile.
+
+## 4. Vérifier et faire relire
+
+Effectuer systématiquement une auto-revue. Comparer le résultat au plan et aux critères d’acceptation. Vérifier le périmètre, la simplicité, les conventions, les tests et les régressions éventuelles. Ne jamais supprimer, ignorer ou affaiblir un test existant sans accord humain.
+
+Prévoir une revue indépendante selon le risque. Signaler dès le plan les changements métier, les contrats publics, les évolutions d’architecture, les dépendances externes et les modifications transverses.
+
+Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé avec un profil technique dédié. Bloquer les conversations, les rapports et points de reprise du développeur, les messages de commit, l’historique Git et les rapports d’audit ayant conduit au ticket. Fournir un diff sans ces informations, ainsi que les identifiants des commits de référence et examiné, sans ouvrir l’accès à leur historique. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Suspendre la revue si cette isolation ne peut être garantie. Demander un arbitrage humain.
+
+Appliquer le contrat `reviewer.md` et la spécification `rapport-review.md`. Le reviewer soumet ses constats et recommandations à l’humain, y compris les non-conformités objectives. Il ne demande pas directement de correction au développeur. Toute correction consécutive à une review nécessite une validation humaine préalable. Le développeur intervient uniquement dans le périmètre ainsi validé.
+
+Limiter la revue à deux cycles au maximum, corrections comprises. Arrêter dès résolution ou besoin d’arbitrage. Au premier désaccord, suspendre immédiatement les corrections concernées. Chaque agent présente ses faits, sa position et ses conséquences à l’humain, sans négociation autonome. Signaler les points ouverts et les corrections sans seconde vérification.
+
+## 5. Interrompre et reprendre
+
+À chaque interruption d’une mission inachevée, créer un nouveau point de reprise privé dans `../Documentation/SouleRoyale.agents/checkpoints/issue-<numéro>/`. Numéroter les fichiers sans écrasement, par exemple `001-developpement.md`. Séparer les accès par rôle. Ne jamais commiter pour sauvegarder un état intermédiaire.
+
+Consigner l’objectif, la Feature associée si connue, les travaux terminés et en cours, les modifications locales, les tests, le motif de suspension, la décision attendue et la prochaine étape. Si l’écriture échoue, prévenir l’humain. Après une coupure brutale, vérifier l’état réel avant toute reprise. Un point de reprise ne vaut pas autorisation de poursuivre.
+
+### Gestionnaire des points de reprise
+
+À la clôture d’une Feature ou sur demande humaine, le gestionnaire dédié recense les points de reprise concernés et justifie chaque proposition de suppression. Conserver les points encore utiles. Attendre la validation explicite de la liste et supprimer uniquement les fichiers approuvés restés inchangés. La clôture d’une tâche seule ne déclenche aucun nettoyage.
+
+Seul ce rôle peut supprimer ces fichiers. Il ne modifie aucun point existant, ne touche ni au code ni à Git et ne supprime jamais les rapports.
+
+## 6. Restituer chaque intervention
+
+Créer un rapport Markdown privé, même pour une analyse en lecture seule du dépôt. Utiliser le dossier des rapports, puis `issue-<numéro>/<séquence>-<nature>.md`, par exemple `issue-3/001-analyse.md`. Prendre le prochain numéro libre sans écraser de fichier. Ne modifier, supprimer ni publier aucun rapport. Exclure les secrets et les données confidentielles. Si l’écriture est impossible, le signaler sans enregistrer le rapport ailleurs.
+
+Appliquer la spécification de livrable validée pour la mission. Pour une review, utiliser `rapport-review.md` dans le dossier `specifications/` : tableau de bord synthétique et restitution détaillée par exception.
+
+Pour les missions sans spécification de livrable validée, conserver les huit rubriques du wiki, même pour une petite tâche. Indiquer « Sans objet » si nécessaire.
+
+1. Objectif
+2. Implémentation ou constats
+3. Décisions techniques
+4. Tests, résultats et vérifications non exécutées
+5. Écarts et dérogations
+6. Risques et observations ouvertes
+7. Vérification humaine
+8. Appropriation du code, points d’entrée et interactions
+
+Pour tous les livrables, adapter le détail à la taille et au risque. XS et S demandent une synthèse, M un compte rendu standard, L un compte rendu détaillé et XL un détail par incrément. Développer toute décision sensible, même pour une tâche XS. Découper une tâche XXL avant réalisation.
+
+Rester concis et factuel. Distinguer les résultats observés des incertitudes. Remettre le travail à l’humain pour validation finale.

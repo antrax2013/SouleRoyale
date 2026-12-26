@@ -14,6 +14,8 @@ Les chemins sont relatifs à la racine Git qui contient ce fichier.
 |---|---|---|
 | Code et tests | `./C#/SouleRoyale/` | Exploration ciblée, modifications selon le plan |
 | Wiki | `../Documentation/SouleRoyale.wiki/` | Lecture seule |
+| Contrats des agents | `../Documentation/SouleRoyale.agents/agents/` | Lecture du contrat du rôle uniquement |
+| Spécifications des livrables | `../Documentation/SouleRoyale.agents/specifications/` | Lecture des spécifications applicables uniquement |
 | Rapports privés | `../Documentation/SouleRoyale.agents/agentsreports/` | Création de nouveaux rapports uniquement |
 
 Respecter les permissions techniques. Ne jamais les contourner, modifier ces instructions ou changer la configuration d’OpenCode.
@@ -21,6 +23,16 @@ Respecter les permissions techniques. Ne jamais les contourner, modifier ces ins
 ### Documentation obligatoire
 
 Consulter d’abord `../Documentation/SouleRoyale.wiki/Index-agents.md`. Lire les seules références prescrites pour la mission et la restitution.
+
+Consulter également le contrat du rôle chargé de la mission :
+
+| Rôle | Contrat (dans le dossier `agents/`) |
+|---|---|
+| Auditeur | `auditeur.md` |
+| Développeur | `developpeur.md` |
+| Reviewer | `reviewer.md` |
+
+Appliquer les instructions communes, le contrat du rôle et les spécifications de livrables applicables. Ces documents ne confèrent aucune permission technique supplémentaire. En cas de contradiction, suspendre la mission et demander un arbitrage humain.
 
 Si un document obligatoire manque, est inaccessible, insuffisant ou ambigu, suspendre la mission. Préciser l’information manquante et son utilité. Demander l’accord humain avant toute consultation supplémentaire, y compris externe. Ne jamais combler une lacune par une hypothèse.
 
@@ -43,7 +55,7 @@ Suspendre le travail concerné, préserver l’existant et attendre un arbitrage
 - Nettoyage autonome découvert en cours de tâche. S’il est retenu, le faire inscrire séparément au backlog et attendre sa validation avant de reprendre.
 - Conflit Git, désaccord entre agents ou permission insuffisante.
 
-Expliquer les faits, la cause possible, les éventuels oublis, les conséquences et les options. Une dérogation vaut uniquement pour le cas validé.
+Expliquer les faits, la cause possible, les éventuels oublis, les conséquences et les options. Appliquer `demande-arbitrage.md` après sa validation ; jusque-là, conserver ces exigences communes. Une dérogation vaut uniquement pour le cas validé.
 
 ## 3. Choisir le mode d’intervention
 
@@ -76,9 +88,9 @@ Effectuer systématiquement une auto-revue. Comparer le résultat au plan et aux
 
 Prévoir une revue indépendante selon le risque. Signaler dès le plan les changements métier, les contrats publics, les évolutions d’architecture, les dépendances externes et les modifications transverses.
 
-Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé avec un profil technique dédié. Bloquer les conversations, les rapports et points de reprise du développeur, les messages de commit et l’historique Git. Fournir un diff sans ces informations. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Suspendre la revue si cette isolation ne peut être garantie. Demander un arbitrage humain.
+Le relecteur intervient en lecture seule sur le dépôt, dans un contexte isolé avec un profil technique dédié. Bloquer les conversations, les rapports et points de reprise du développeur, les messages de commit, l’historique Git et les rapports d’audit ayant conduit au ticket. Fournir un diff sans ces informations, ainsi que les identifiants des commits de référence et examiné, sans ouvrir l’accès à leur historique. Lui fournir uniquement la mission, les critères, la documentation autorisée, le code nécessaire, le diff, les tests et leurs résultats. Exclure le plan, les justifications, le rapport et l’auto-revue du développeur. Suspendre la revue si cette isolation ne peut être garantie. Demander un arbitrage humain.
 
-Classer les observations par gravité et nature. Le développeur corrige les écarts objectifs dans le périmètre validé. Soumettre à l’humain les anomalies métier, les choix de conception, les extensions et les suggestions.
+Appliquer le contrat `reviewer.md` et la spécification `rapport-review.md`. Le reviewer soumet ses constats et recommandations à l’humain, y compris les non-conformités objectives. Il ne demande pas directement de correction au développeur. Toute correction consécutive à une review nécessite une validation humaine préalable. Le développeur intervient uniquement dans le périmètre ainsi validé.
 
 Limiter la revue à deux cycles au maximum, corrections comprises. Arrêter dès résolution ou besoin d’arbitrage. Au premier désaccord, suspendre immédiatement les corrections concernées. Chaque agent présente ses faits, sa position et ses conséquences à l’humain, sans négociation autonome. Signaler les points ouverts et les corrections sans seconde vérification.
 
@@ -98,7 +110,9 @@ Seul ce rôle peut supprimer ces fichiers. Il ne modifie aucun point existant, n
 
 Créer un rapport Markdown privé, même pour une analyse en lecture seule du dépôt. Utiliser le dossier des rapports, puis `issue-<numéro>/<séquence>-<nature>.md`, par exemple `issue-3/001-analyse.md`. Prendre le prochain numéro libre sans écraser de fichier. Ne modifier, supprimer ni publier aucun rapport. Exclure les secrets et les données confidentielles. Si l’écriture est impossible, le signaler sans enregistrer le rapport ailleurs.
 
-Respecter les huit rubriques du wiki, même pour une petite tâche. Indiquer « Sans objet » si nécessaire.
+Appliquer la spécification de livrable validée pour la mission. Pour une review, utiliser `rapport-review.md` dans le dossier `specifications/` : tableau de bord synthétique et restitution détaillée par exception.
+
+Pour les missions sans spécification de livrable validée, conserver les huit rubriques du wiki, même pour une petite tâche. Indiquer « Sans objet » si nécessaire.
 
 1. Objectif
 2. Implémentation ou constats
@@ -109,6 +123,6 @@ Respecter les huit rubriques du wiki, même pour une petite tâche. Indiquer « 
 7. Vérification humaine
 8. Appropriation du code, points d’entrée et interactions
 
-Adapter le détail à la taille et au risque. XS et S demandent une synthèse, M un compte rendu standard, L un compte rendu détaillé et XL un détail par incrément. Développer toute décision sensible, même pour une tâche XS. Découper une tâche XXL avant réalisation.
+Pour tous les livrables, adapter le détail à la taille et au risque. XS et S demandent une synthèse, M un compte rendu standard, L un compte rendu détaillé et XL un détail par incrément. Développer toute décision sensible, même pour une tâche XS. Découper une tâche XXL avant réalisation.
 
 Rester concis et factuel. Distinguer les résultats observés des incertitudes. Remettre le travail à l’humain pour validation finale.
